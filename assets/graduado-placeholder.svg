@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1324"/>
+      <stop offset="50%" stop-color="#151e36"/>
+      <stop offset="100%" stop-color="#070a14"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d77f"/>
+      <stop offset="50%" stop-color="#c5a059"/>
+      <stop offset="100%" stop-color="#8a6b2c"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e273d"/>
+      <stop offset="100%" stop-color="#0a0d16"/>
+    </linearGradient>
+    <radialGradient id="auraGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#070a14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="500" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="200" r="180" fill="url(#auraGlow)"/>
+
+  <!-- Vintage border frame -->
+  <rect x="15" y="15" width="370" height="470" rx="8" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.6"/>
+  <rect x="22" y="22" width="356" height="456" rx="6" fill="none" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.3"/>
+
+  <!-- Silhouette of a stylish graduate -->
+  <g transform="translate(0, 10)">
+    <!-- Graduation Cap (Birrete) -->
+    <path d="M 200,95 L 280,125 L 200,155 L 120,125 Z" fill="#0f172a" stroke="url(#goldGrad)" stroke-width="2"/>
+    <polygon points="175,145 225,145 220,165 180,165" fill="#0b0f19"/>
+    <!-- Tassel (Borla) -->
+    <path d="M 200,125 Q 260,130 270,165" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <circle cx="200" cy="125" r="3.5" fill="url(#goldGrad)"/>
+    <circle cx="270" cy="165" r="4" fill="url(#goldGrad)"/>
+    <line x1="270" y1="165" x2="270" y2="185" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+    <!-- Head / Hair -->
+    <ellipse cx="200" cy="185" rx="38" ry="46" fill="#e2e8f0" opacity="0.85"/>
+    <path d="M 165,180 Q 200,155 235,180 Q 215,160 175,170 Z" fill="#0f172a"/>
+
+    <!-- Neck -->
+    <rect x="190" y="224" width="20" height="24" fill="#cbd5e1" opacity="0.75"/>
+
+    <!-- Suit & Tie (Traje de Gala) -->
+    <path d="M 120,380 L 140,245 L 180,245 L 195,280 L 200,380 Z" fill="url(#suitGrad)"/>
+    <path d="M 280,380 L 260,245 L 220,245 L 205,280 L 200,380 Z" fill="url(#suitGrad)"/>
+    <!-- Shirt -->
+    <polygon points="180,245 220,245 200,300" fill="#f8fafc"/>
+    <!-- Tie with Blaugrana stripes -->
+    <polygon points="196,252 204,252 206,310 200,325 194,310" fill="#851426"/>
+    <line x1="196" y1="270" x2="204" y2="270" stroke="#1d4ed8" stroke-width="3"/>
+    <line x1="195" y1="290" x2="205" y2="290" stroke="#1d4ed8" stroke-width="3"/>
+
+    <!-- Shoulders / Torso -->
+    <path d="M 90,440 L 120,270 L 145,245 L 255,245 L 280,270 L 310,440 Z" fill="url(#suitGrad)" stroke="#1e293b" stroke-width="1"/>
+  </g>
+
+  <!-- Photo label overlay -->
+  <rect x="60" y="415" width="280" height="42" rx="21" fill="rgba(6, 7, 12, 0.85)" stroke="url(#goldGrad)" stroke-width="1"/>
+  <text x="200" y="441" font-family="'Montserrat', sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#f1f5f9" text-anchor="middle">
+    FOTO DEL GRADUADO
+  </text>
+</svg>

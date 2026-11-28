@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Invitación de Graduación · Edición Barça Vintage</title>
+
+  <!-- Google Fonts: Tipografías de Lujo Vintage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=Prata&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-style-gatsby">
+
+  <!-- ==============================================
+       FONDO AMBIENTAL DEL ESTUDIO (Visible en Desktop)
+       ============================================== -->
+  <div class="desktop-presentation-backdrop">
+    <div class="ambient-glow glow-blue"></div>
+    <div class="ambient-glow glow-garnet"></div>
+    <div class="floating-crest-watermark">
+      <img src="assets/bg-barca.jpg" alt="Escudo Barça Fondo">
+    </div>
+  </div>
+
+  <!-- ==============================================
+       SIMULADOR DE SMARTPHONE (Responsive)
+       En Desktop (> 768px): Dentro del marco del teléfono
+       En Móvil (<= 768px): 100% pantalla completa nativa
+       ============================================== -->
+  <div class="smartphone-simulator-wrapper">
+    <div class="smartphone-device">
+      <!-- Borde y Dynamic Island del simulador -->
+      <div class="phone-dynamic-island">
+        <div class="speaker-grill"></div>
+        <div class="camera-lens"></div>
+      </div>
+
+      <!-- Barra de estado superior -->
+      <div class="phone-status-bar">
+        <span class="time" id="deviceTime">21:30</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           CONTENEDOR MAESTRO DE LA INVITACIÓN (NO SCROLL)
+           ============================================== -->
+      <div class="invitation-app-viewport" id="invitationViewport">
+
+        <!-- ============================================
+             1. LA TAPA FÍSICA REAL (SOBRE DE GALA CON SOLAPA EN PICO Y SELLO DE CERA)
+             Inspirado exactamente en la foto de referencia: solo el sello en la punta,
+             etiqueta "Clic para abrir" y animación 3D de apertura de solapas
+             ============================================ -->
+        <section class="physical-invitation-cover" id="invitationCover">
+          
+          <!-- Tapa Base Derecha (Cartulina de Gala con relieve noble) -->
+          <div class="physical-flap flap-right" id="flapRight">
+            <div class="flap-cardstock">
+              <div class="flap-edge-accent right-edge-accent"></div>
+              <div class="flap-texture-overlay"></div>
+              <div class="flap-lighting-overlay"></div>
+            </div>
+          </div>
+
+          <!-- Tapa Solapa Izquierda en Pico de Gala -->
+          <div class="physical-flap flap-left flap-pointed" id="flapLeft">
+            <div class="flap-cardstock flap-pointed-cardstock">
+              <div class="flap-diagonal-emboss"></div>
+              <div class="flap-texture-overlay"></div>
+              <div class="flap-lighting-overlay"></div>
+            </div>
+          </div>
+
+          <!-- SOLO EL ESCUDO DEL BARÇA EN LA PUNTA DE LA TAPA IZQUIERDA + CLIC PARA ABRIR -->
+          <div class="barca-badge-center" id="btnOpenCover" title="Toca para abrir la invitación">
+            
+            <!-- Escudo oficial del FC Barcelona limpio, elegante y en relieve 3D -->
+            <div class="barca-crest-badge-wrapper">
+              <img id="chapitaImg" src="assets/imagenes/escudo.svg" onerror="if(this.src.indexOf('escudo.png')===-1)this.src='assets/imagenes/escudo.png';" alt="Escudo FC Barcelona" class="barca-crest-badge-img">
+            </div>
+
+            <!-- Etiqueta elegante: Clic para abrir -->
+            <div class="badge-click-label">
+              <span>CLIC PARA ABRIR</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ============================================
+             2. EL CARRUSEL LIMPIO (SIN SCROLL / 100% PANTALLA)
+             ============================================ -->
+        <main class="carousel-container" id="carouselContainer">
+
+          <!-- Barra Superior Minimalista (Solo botón de Música a la derecha) -->
+          <div class="carousel-clean-header">
+            <div class="clean-header-right">
+              <button class="music-playback-btn" id="floatingMusicBtn" title="Reproducir / Pausar Música">
+                <i class="fa-solid fa-play" id="musicPlayIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- NAVEGACIÓN VERTICAL DERECHA ÚNICA (SIN DUPLICADOS) -->
+          <aside class="vertical-nav-rail">
+            <button class="rail-arrow-btn" id="btnPrevSlide" title="Anterior">
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <div class="rail-dots" id="carouselDots">
+              <span class="dot active" data-index="0" title="Graduado"></span>
+              <span class="dot" data-index="1" title="Fecha"></span>
+              <span class="dot" data-index="2" title="Ubicación"></span>
+              <span class="dot" data-index="3" title="Confirmación"></span>
+            </div>
+            <button class="rail-arrow-btn" id="btnNextSlide" title="Siguiente">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </aside>
+
+          <!-- PANTALLAS / SLIDES DEL CARRUSEL VERTICAL -->
+          <div class="carousel-slides-track" id="carouselTrack">
+
+            <!-- ==========================================
+                 SLIDE 1: EL GRADUADO (FOTO & HONOR)
+                 ========================================== -->
+            <section class="carousel-slide slide-1 active" data-index="0">
+              <div class="slide-cosmic-bg"></div>
+              <div class="slide-inner-content">
+                
+                <!-- TÍTULO DE LA FIESTA DE GRADUACIÓN -->
+                <div class="promocion-title-wrapper">
+                  <h1 class="promocion-title-large">MI FIESTA DE GRADUACIÓN</h1>
+                  <span class="promocion-subtitle-barca">2026</span>
+                </div>
+
+                <!-- Marco de Honor para la Foto del Graduado -->
+                <div class="graduate-photo-card">
+                  <div class="photo-glow-border"></div>
+                  <div class="photo-wrapper">
+                    <img id="graduatePhoto" src="assets/imagenes/jamon.jpg" onerror="if(this.src.indexOf('jamon.jpeg')===-1)this.src='assets/imagenes/jamon.jpeg';" alt="Foto de Jamin Roy Vaca Huayta">
+                  </div>
+                </div>
+
+                <div class="graduate-info-clean">
+                  <h2 class="graduate-name" id="displayGraduateName">Jamin Roy Vaca Huayta</h2>
+                  <p class="graduate-degree">GRADUADO 2026</p>
+                  
+                  <div class="clean-quote-text">
+                    <p>“Culmina una gran etapa en mi vida.<br>Estás invitado a compartir este momento conmigo.”</p>
+                  </div>
+                </div>
+
+                <div class="slide-footer-hint">
+                  <span>Desliza hacia arriba</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 2: FECHA, HORA & CUENTA REGRESIVA
+                 ========================================== -->
+            <section class="carousel-slide slide-2" data-index="1">
+              <div class="slide-cosmic-bg"></div>
+              <div class="slide-inner-content">
+
+                <div class="slide-header-tag">
+                  <span>FECHA DE GALA</span>
+                </div>
+
+                <div class="event-headline">
+                  <p class="event-kicker">FIESTA DE GRADUACIÓN</p>
+                  <h2 class="event-date-big">Domingo 20</h2>
+                  <p class="event-month-year">DICIEMBRE · 2026</p>
+                </div>
+
+                <div class="event-time-pill">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>Recepción: 15:30 hrs</span>
+                </div>
+
+                <!-- Cuenta Regresiva Limpia y Elegante -->
+                <div class="countdown-minimal-card">
+                  <p class="countdown-title">TIEMPO PARA EL GRAN DÍA</p>
+                  <div class="countdown-numbers-row">
+                    <div class="cd-box">
+                      <span class="cd-val" id="daysNum">14</span>
+                      <span class="cd-lbl">DÍAS</span>
+                    </div>
+                    <span class="cd-colon">:</span>
+                    <div class="cd-box">
+                      <span class="cd-val" id="hoursNum">08</span>
+                      <span class="cd-lbl">HRS</span>
+                    </div>
+                    <span class="cd-colon">:</span>
+                    <div class="cd-box">
+                      <span class="cd-val" id="minsNum">45</span>
+                      <span class="cd-lbl">MIN</span>
+                    </div>
+                    <span class="cd-colon">:</span>
+                    <div class="cd-box">
+                      <span class="cd-val" id="secsNum">20</span>
+                      <span class="cd-lbl">SEG</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="venue-quick-preview">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Salón de Eventos Jádel's</span>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 3: UBICACIÓN & GOOGLE MAPS EMBEBIDO
+                 ========================================== -->
+            <section class="carousel-slide slide-3" data-index="2">
+              <div class="slide-cosmic-bg"></div>
+              <div class="slide-inner-content">
+
+                <div class="slide-header-tag">
+                  <span>UBICACIÓN</span>
+                </div>
+
+                <div class="location-heading">
+                  <h2 class="location-name">Salón de Eventos Jádel's</h2>
+                  <p class="location-address">Recepción y Gala de Graduación</p>
+                </div>
+
+                <!-- Google Maps embebido limpio y generoso -->
+                <div class="clean-map-container">
+                  <div class="map-rounded-wrapper">
+                    <iframe 
+                      id="googleMapsIframe"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d632.0945584857067!2d-66.28023853216496!3d-17.37135115143798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e30b002292d993%3A0x540cf21c09005ca0!2sJadel's!5e1!3m2!1ses!2sbo!4v1795903486837!5m2!1ses!2sbo" 
+                      width="100%" 
+                      height="250" 
+                      style="border:0;" 
+                      allowfullscreen="" 
+                      loading="lazy"
+                      referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                  </div>
+                </div>
+
+                <div class="map-action-wrapper">
+                  <a href="https://maps.app.goo.gl/pdmaa4PVr6YaK3th6" target="_blank" rel="noopener" class="btn-gmaps-elegant">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Ver en Google Maps</span>
+                  </a>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 4: CONFIRMACIÓN DE ASISTENCIA (RSVP)
+                 ========================================== -->
+            <section class="carousel-slide slide-4 active-confirm" data-index="3">
+              <div class="slide-cosmic-bg"></div>
+              <div class="slide-inner-content">
+
+                <div class="slide-header-tag">
+                  <span>CONFIRMACIÓN</span>
+                </div>
+
+                <div class="rsvp-presentation">
+                  <div class="rsvp-trophy-crest" title="Copa de la UEFA Champions League">
+                    <img src="assets/imagenes/copa-champions.png" alt="Copa de la Champions League" class="champions-cup-img">
+                  </div>
+                  <h2 class="rsvp-title">¡Te Esperamos!</h2>
+                </div>
+
+                <!-- Tarjeta Elegante de Código de Vestimenta -->
+                <div class="clean-dresscode-card">
+                  <div class="dress-icon">
+                    <i class="fa-solid fa-vest-patches"></i>
+                  </div>
+                  <div class="dress-text">
+                    <span class="dress-sub">CÓDIGO DE VESTIMENTA</span>
+                    <h3 class="dress-title">Traje Formal</h3>
+                  </div>
+                </div>
+
+                <!-- Botón RSVP Directo a WhatsApp -->
+                <div class="rsvp-direct-box">
+                  <a href="https://api.whatsapp.com/send?phone=59174672239&text=Hola,%20confirmo%20mi%20asistencia%20a%20la%20graduaci%C3%B3n%20de%20Jamin%20Roy." target="_blank" rel="noopener" class="btn-whatsapp-rsvp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Confirmar por WhatsApp</span>
+                  </a>
+                  <p class="rsvp-deadline">Confirmar antes del 15 de Diciembre</p>
+                </div>
+
+              </div>
+            </section>
+
+          </div> <!-- fin carousel-slides-track -->
+
+        </main> <!-- fin carousel-container -->
+
+      </div> <!-- fin invitation-app-viewport -->
+
+      <!-- Indicador Home bar del móvil -->
+      <div class="phone-home-indicator"></div>
+    </div> <!-- fin smartphone-device -->
+  </div> <!-- fin smartphone-simulator-wrapper -->
+
+  <!-- REPRODUCTOR OFICIAL DE YOUTUBE: COLDPLAY - VIVA LA VIDA -->
+  <!-- URL proporcionada: https://youtu.be/dvgZkm1xWPE?si=Hegt1aIpSWZT7s1m -->
+  <div style="position:fixed; top:-9999px; left:-9999px; opacity:0; pointer-events:none;">
+    <iframe 
+      id="ytMusicPlayer" 
+      width="200" 
+      height="200" 
+      src="https://www.youtube.com/embed/dvgZkm1xWPE?enablejsapi=1&autoplay=0&loop=1&playlist=dvgZkm1xWPE&playsinline=1" 
+      frameborder="0" 
+      allow="autoplay">
+    </iframe>
+  </div>
+
+  <!-- Audio nativo oficial: Coldplay - Viva La Vida -->
+  <audio id="vivaAudio" preload="auto" loop playsinline>
+    <source src="assets/musica/cood-play.mp3" type="audio/mpeg">
+    <source src="assets/viva-la-vida.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
