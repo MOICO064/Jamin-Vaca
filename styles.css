@@ -123,6 +123,8 @@ body.font-style-calligraphy .cover-main-title {
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
+  min-height: -webkit-fill-available;
   background-color: var(--space-black);
   color: var(--silver-light);
   font-family: var(--font-body);
@@ -370,8 +372,8 @@ html, body {
   .smartphone-device {
     position: relative;
     width: 390px;
-    height: 810px;
-    max-height: calc(100vh - 32px);
+    height: min(810px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
     background: #000;
     border-radius: var(--radius-phone);
     box-shadow: 
@@ -449,6 +451,13 @@ html, body {
 
 /* En Móviles y Tablets (<= 768px): 100% Pantalla Nativa */
 @media (max-width: 768px) {
+  html, body {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
   .mockup-control-panel {
     top: auto;
     bottom: 12px;
@@ -466,22 +475,237 @@ html, body {
   .smartphone-simulator-wrapper {
     padding: 0;
     width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
   }
 
   .smartphone-device {
     width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
     border: none;
     border-radius: 0;
     box-shadow: none;
     background: #000;
+    overflow: hidden;
   }
 
   .phone-dynamic-island,
   .phone-status-bar,
   .phone-home-indicator {
     display: none;
+  }
+
+  .invitation-app-viewport {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .carousel-container {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .carousel-slide {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    padding-top: calc(46px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  .slide-inner-content {
+    height: 100%;
+    max-width: 310px;
+    justify-content: space-between;
+  }
+
+  .carousel-clean-header {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+  }
+
+  /* Slide 1 (Graduado) */
+  .slide-1 .photo-wrapper {
+    width: 136px;
+    height: 136px;
+  }
+  .slide-1 .graduate-name {
+    font-size: 1.55rem;
+  }
+  .clean-quote-text {
+    margin-top: 4px;
+    padding: 0 4px;
+  }
+  .clean-quote-text p {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .slide-footer-hint {
+    margin-bottom: 2px;
+  }
+
+  /* Slide 2 (Fecha y Cuenta Regresiva) */
+  .event-headline {
+    margin: 4px 0 6px;
+  }
+  .event-kicker {
+    font-size: 0.68rem;
+    margin-bottom: 2px;
+  }
+  .event-date-big {
+    font-size: 2.1rem;
+    line-height: 1;
+  }
+  .event-month-year {
+    font-size: 0.95rem;
+    margin-top: 2px;
+  }
+  .event-time-pill {
+    padding: 5px 14px;
+    font-size: 0.74rem;
+    margin-bottom: 4px;
+  }
+  .countdown-minimal-card {
+    padding: 10px 12px;
+    margin: 4px 0;
+  }
+  .countdown-title {
+    font-size: 0.6rem;
+    margin-bottom: 6px;
+  }
+  .cd-box {
+    padding: 4px 6px;
+    min-width: 44px;
+  }
+  .cd-val {
+    font-size: 1.25rem;
+  }
+  .cd-lbl {
+    font-size: 0.52rem;
+  }
+  .venue-quick-preview {
+    margin-top: 4px;
+    font-size: 0.76rem;
+  }
+
+  /* Slide 3 (Ubicación & Mapa) */
+  .slide-3 .slide-inner-content {
+    padding-top: 0;
+    padding-bottom: 4px;
+  }
+  .location-heading {
+    margin: 2px 0 4px;
+  }
+  .location-name {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+  .location-address {
+    font-size: 0.76rem;
+  }
+  .clean-map-container {
+    margin: 4px 0;
+    width: 100%;
+  }
+  .map-rounded-wrapper iframe {
+    height: 195px;
+    max-height: 27vh;
+  }
+  .map-action-wrapper {
+    margin-top: 6px;
+  }
+  .btn-gmaps-elegant {
+    padding: 9px 24px;
+    font-size: 0.72rem;
+  }
+
+  /* Slide 4 (Confirmación) */
+  .slide-4 .slide-inner-content {
+    padding-top: 0;
+    padding-bottom: 4px;
+  }
+  .rsvp-presentation {
+    margin: 2px 0 0;
+  }
+  .rsvp-trophy-crest {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 6px;
+  }
+  .champions-cup-img {
+    width: 36px;
+    height: 36px;
+  }
+  .rsvp-title {
+    font-size: 1.55rem;
+    margin-top: 1px;
+  }
+  .clean-dresscode-card {
+    padding: 9px 12px;
+    margin: 4px 0;
+  }
+  .dress-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .dress-title {
+    font-size: 0.96rem;
+  }
+  .btn-whatsapp-rsvp {
+    padding: 11px 18px;
+    font-size: 0.88rem;
+  }
+  .rsvp-deadline {
+    font-size: 0.68rem;
+    margin-top: 6px;
+  }
+}
+
+/* Pantallas de altura reducida (como teléfonos compactos o teclados/barras extendidas) */
+@media (max-height: 680px) {
+  .carousel-slide {
+    padding-top: calc(36px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+  .slide-1 .photo-wrapper {
+    width: 118px;
+    height: 118px;
+  }
+  .slide-1 .graduate-name {
+    font-size: 1.4rem;
+  }
+  .event-date-big {
+    font-size: 1.85rem;
+  }
+  .map-rounded-wrapper iframe {
+    height: 165px;
+    max-height: 24vh;
+  }
+  .rsvp-trophy-crest {
+    width: 52px;
+    height: 52px;
+  }
+  .champions-cup-img {
+    width: 32px;
+    height: 32px;
+  }
+  .rsvp-title {
+    font-size: 1.4rem;
   }
 }
 
@@ -506,16 +730,16 @@ html, body {
   width: 100%;
   height: 100%;
   z-index: 500;
-  perspective: 1800px;
+  perspective: 1400px;
   perspective-origin: center center;
   overflow: hidden;
-  background: transparent; /* TRANSPARENTE: al abrirse se revela la tarjeta física sin efecto artificial */
+  background: transparent;
   pointer-events: auto;
+  contain: layout paint;
 }
 
 .physical-invitation-cover.cover-opened {
   pointer-events: none;
-  /* CERO cross-fade o fundido de PowerPoint: las tapas rotan físicamente en 3D hasta despejar la pantalla */
 }
 
 /* Base de las Tapas (COBERTURA TOTAL - CERO HUECOS, CERO ESPACIOS VACÍOS) */
@@ -525,7 +749,10 @@ html, body {
   bottom: 0;
   height: 100%;
   transform-style: preserve-3d;
-  will-change: transform, filter, box-shadow;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
 }
 
 /* ==========================================================================
@@ -541,7 +768,7 @@ html, body {
   z-index: 10;
   transform-origin: right center;
   box-shadow: 4px 0 24px rgba(0, 0, 0, 0.75);
-  transition: transform 1.25s cubic-bezier(0.25, 1, 0.35, 1) 0.14s, box-shadow 1.2s ease;
+  transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.3, 1) 0.04s, opacity 0.55s ease 0.14s;
 }
 
 .flap-right .flap-cardstock {
@@ -566,13 +793,8 @@ html, body {
   width: 64%;
   z-index: 20;
   transform-origin: left center;
-  /* Sombra física 3D real proyectada con luz natural a 45° que sigue el corte diagonal exacto de la solapa */
-  filter: 
-    drop-shadow(4px 3px 3px rgba(0, 0, 0, 0.96))
-    drop-shadow(10px 8px 16px rgba(0, 0, 0, 0.88))
-    drop-shadow(24px 18px 32px rgba(0, 0, 0, 0.75))
-    drop-shadow(48px 32px 55px rgba(0, 0, 0, 0.55));
-  transition: transform 1.25s cubic-bezier(0.25, 1, 0.35, 1) 0.04s, filter 1.2s ease;
+  filter: drop-shadow(8px 4px 14px rgba(0, 0, 0, 0.85));
+  transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.55s ease 0.12s;
 }
 
 .flap-left .flap-cardstock {
@@ -604,27 +826,22 @@ html, body {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
-  mix-blend-mode: overlay;
 }
 
 /* ==========================================================================
    APERTURA FÍSICA REALISTA:
-   1. La solapa izquierda abre con giro 3D fluido girando como un libro/sobre real (-142deg).
-   2. La solapa derecha abre a continuación (138deg).
+   1. La solapa izquierda abre con giro 3D fluido (-118deg) acelerado por GPU.
+   2. La solapa derecha abre a continuación (114deg).
    3. A medida que abren, se descubre en tiempo real la invitación interna.
    ========================================================================== */
 .physical-invitation-cover.cover-opened .flap-left {
-  transform: perspective(1800px) rotateY(-142deg);
-  filter: 
-    drop-shadow(45px 0 60px rgba(0, 0, 0, 0.98))
-    drop-shadow(90px 0 110px rgba(0, 0, 0, 0.75));
-  transition: transform 1.25s cubic-bezier(0.25, 1, 0.35, 1) 0.04s, filter 1.2s ease;
+  transform: translate3d(0, 0, 0) rotateY(-118deg);
+  opacity: 0;
 }
 
 .physical-invitation-cover.cover-opened .flap-right {
-  transform: perspective(1800px) rotateY(138deg);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
-  transition: transform 1.25s cubic-bezier(0.25, 1, 0.35, 1) 0.14s, box-shadow 1.2s ease;
+  transform: translate3d(0, 0, 0) rotateY(114deg);
+  opacity: 0;
 }
 
 /* Sombra dinámica de pliegue que oscurece el reverso de la cartulina mientras rota en 3D */
@@ -632,18 +849,18 @@ html, body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.8), transparent 60%);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.75), transparent 60%);
   opacity: 0;
-  transition: opacity 1.1s ease;
+  transition: opacity 0.45s ease;
 }
 
 .flap-right .flap-lighting-overlay {
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.8), transparent 60%);
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.75), transparent 60%);
 }
 
 .physical-invitation-cover.cover-opened .flap-left .flap-lighting-overlay,
 .physical-invitation-cover.cover-opened .flap-right .flap-lighting-overlay {
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 /* COLOR ENTERO FORMAL Y TEXTURA DE CARTULINA DE LUJO (IDÉNTICO EN AMBAS TAPAS) */
@@ -674,7 +891,7 @@ html, body {
   position: absolute;
   top: 50%;
   left: 64%; /* Ubicado con exactitud en la punta de la solapa izquierda */
-  transform: translate(-50%, -50%) translateZ(0);
+  transform: translate(-50%, -50%) translate3d(0, 0, 0);
   z-index: 550;
   cursor: pointer;
   display: flex;
@@ -684,26 +901,32 @@ html, body {
   gap: 10px;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
+  will-change: transform, opacity;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .barca-badge-center:hover {
-  transform: translate(-50%, -50%) translateZ(28px) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
 .barca-badge-center:active {
-  transform: translate(-50%, -50%) translateZ(8px) scale(0.97);
+  transform: translate(-50%, -50%) scale(0.96);
 }
 
-/* Al abrir: el escudo y la etiqueta se elevan en 3D despegando las tapas antes de desaparecer */
+/* Al abrir: el escudo y la etiqueta se desvanecen con aceleración GPU */
 .physical-invitation-cover.cover-opened .barca-badge-center {
   opacity: 0;
-  transform: translate(-50%, -50%) translateZ(100px) scale(1.15);
+  transform: translate(-50%, -50%) scale(1.12);
   pointer-events: none;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.28s ease;
 }
 
-/* CONTENEDOR DEL ESCUDO DEL FC BARCELONA (SIN SELLO ROJO) */
+.physical-invitation-cover.cover-opened .barca-crest-badge-wrapper,
+.physical-invitation-cover.cover-opened .badge-click-label {
+  animation: none !important;
+}
+
+/* CONTENEDOR DEL ESCUDO DEL FC BARCELONA */
 .barca-crest-badge-wrapper {
   position: relative;
   z-index: 3;
@@ -711,6 +934,7 @@ html, body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  will-change: transform;
   animation: pulseBarcaBadge 2.8s infinite ease-in-out;
 }
 
@@ -718,25 +942,20 @@ html, body {
   width: 76px;
   height: 76px;
   object-fit: contain;
-  /* Sombras 3D realistas que hacen que el escudo resalte en relieve puro sobre la solapa */
-  filter: 
-    drop-shadow(0 14px 28px rgba(0, 0, 0, 0.95))
-    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
-  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.9));
+  transform: translateZ(0);
 }
 
 @keyframes pulseBarcaBadge {
   0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.15));
+    transform: scale3d(1, 1, 1);
   }
   50% {
-    transform: scale(1.04);
-    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 20px rgba(225, 29, 72, 0.3));
+    transform: scale3d(1.04, 1.04, 1);
   }
 }
 
-/* TEXTO "CLIC PARA ABRIR" LIMPIO Y FORMAL (SOLO LETRAS, SIN DORADO NI BURBUJA) */
+/* TEXTO "CLIC PARA ABRIR" LIMPIO Y FORMAL */
 .badge-click-label {
   display: inline-flex;
   align-items: center;
@@ -750,8 +969,8 @@ html, body {
   padding: 4px 6px;
   margin-top: 4px;
   white-space: nowrap;
+  will-change: transform, opacity;
   animation: pulseOpenText 2.6s infinite ease-in-out;
-  transition: all 0.3s ease;
 }
 
 .badge-click-label span {
@@ -761,22 +980,17 @@ html, body {
   letter-spacing: 2.8px;
   color: #f8fafc;
   text-transform: uppercase;
-  text-shadow: 
-    0 2px 6px rgba(0, 0, 0, 0.98),
-    0 1px 2px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 @keyframes pulseOpenText {
   0%, 100% {
     opacity: 0.85;
-    transform: scale(1);
+    transform: scale3d(1, 1, 1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.05);
-    text-shadow: 
-      0 3px 12px rgba(0, 0, 0, 1),
-      0 0 10px rgba(255, 255, 255, 0.3);
+    transform: scale3d(1.04, 1.04, 1);
   }
 }
 
@@ -794,14 +1008,7 @@ html, body {
   background: radial-gradient(circle at 50% 25%, #132448 0%, #080f1d 60%, #03060c 100%);
   overflow: hidden; /* CERO SCROLL */
   z-index: 10;
-  transform: scale(0.97);
-  opacity: 0.85;
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-}
-
-.physical-invitation-cover.cover-opened ~ .carousel-container {
-  transform: scale(1);
-  opacity: 1;
+  transform: translateZ(0);
 }
 
 /* Header con Botón de Música Flotante (Reubicado en la esquina inferior izquierda para NO tapar la visión ni los títulos) */
@@ -927,7 +1134,8 @@ html, body {
   height: 100%;
   display: flex;
   flex-direction: column; /* CARRUSEL VERTICAL */
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform;
 }
 
 .carousel-slide {
@@ -1464,38 +1672,7 @@ html, body {
   letter-spacing: 0.5px;
 }
 
-.btn-whatsapp-rsvp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  color: #fff;
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-  transition: all 0.2s;
-}
 
-.btn-whatsapp-rsvp i {
-  font-size: 1.3rem;
-}
-
-.btn-whatsapp-rsvp:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
-}
-
-.rsvp-deadline {
-  font-size: 0.7rem;
-  color: var(--blau-light);
-  margin-top: 8px;
-}
 
 .rsvp-replay-row {
   display: flex;

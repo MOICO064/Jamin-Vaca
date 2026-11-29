@@ -51,22 +51,26 @@ function initCoverSystem() {
     isCoverOpened = true;
     window.isCoverOpened = true;
 
+    // Disparar apertura física en GPU inmediatamente
     coverEl.classList.add('cover-opened');
-
-    // Arrancar música nativa directamente (sin pitidos de sintetizador)
-    if (window.vivaMusic && !window.vivaMusic.isPlaying) {
-      window.vivaMusic.play();
-    }
-
     if (lblCoverAction) lblCoverAction.textContent = 'Ver Tapa';
-    window.goToSlide?.(0);
 
-    // Ocultar completamente el contenedor de las tapas tras terminar el giro 3D completo
+    // Iniciar temporizador de auto-avance por inactividad (10 seg)
+    window.resetAutoAdvanceTimer?.();
+
+    // Iniciar audio nativo tras un leve retardo para que el primer frame 3D no sufra tirones
+    setTimeout(() => {
+      if (window.isCoverOpened && window.vivaMusic && !window.vivaMusic.isPlaying) {
+        window.vivaMusic.play();
+      }
+    }, 60);
+
+    // Ocultar del árbol de renderizado al terminar la animación (800ms) para liberar memoria GPU
     setTimeout(() => {
       if (isCoverOpened) {
         coverEl.style.display = 'none';
       }
-    }, 1300);
+    }, 800);
   }
 
   function closeToCover() {
@@ -78,6 +82,9 @@ function initCoverSystem() {
     if (window.vivaMusic && window.vivaMusic.isPlaying) {
       window.vivaMusic.stop();
     }
+
+    // Detener temporizador de auto-avance al cerrar tapas
+    window.stopAutoAdvanceTimer?.();
 
     coverEl.style.display = 'block';
     // Forzar reflow para reiniciar animación suave
@@ -149,6 +156,9 @@ function initCarouselSystem() {
     dots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === currentSlideIndex);
     });
+
+    // Reiniciar temporizador de inactividad (si ya es la última pantalla se detiene automáticamente)
+    resetAutoAdvanceTimer();
   }
 
   function nextSlide() {
@@ -236,6 +246,50 @@ function initCarouselSystem() {
       window.closeToCover?.();
     }
   });
+
+  // ========================================================================
+  // SISTEMA DE AUTO-AVANCE INTELIGENTE POR INACTIVIDAD (10 SEGUNDOS)
+  // Pensado para personas mayores: si no mueven la pantalla durante 10s,
+  // avanza automáticamente de diapositiva hasta llegar al final (sin repetir).
+  // ========================================================================
+  let autoAdvanceTimer = null;
+  const IDLE_ADVANCE_MS = 10000; // 10 segundos de espera sin interacción
+
+  function resetAutoAdvanceTimer() {
+    stopAutoAdvanceTimer();
+
+    // Solo corre si la tapa está abierta y NO estamos en la última pantalla (Confirmación)
+    if (!window.isCoverOpened || currentSlideIndex >= totalSlides - 1) {
+      return;
+    }
+
+    autoAdvanceTimer = setTimeout(() => {
+      // Verificar de nuevo que siga abierta y no hayamos llegado al final
+      if (window.isCoverOpened && currentSlideIndex < totalSlides - 1) {
+        goToSlide(currentSlideIndex + 1);
+      }
+    }, IDLE_ADVANCE_MS);
+  }
+
+  function stopAutoAdvanceTimer() {
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+  }
+
+  // Cualquier interacción del usuario reinicia la cuenta regresiva de 10 segundos
+  const activityEvents = ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'mousedown', 'wheel', 'keydown'];
+  activityEvents.forEach(evtName => {
+    window.addEventListener(evtName, () => {
+      if (window.isCoverOpened && currentSlideIndex < totalSlides - 1) {
+        resetAutoAdvanceTimer();
+      }
+    }, { passive: true });
+  });
+
+  window.resetAutoAdvanceTimer = resetAutoAdvanceTimer;
+  window.stopAutoAdvanceTimer = stopAutoAdvanceTimer;
 
   window.goToSlide = goToSlide;
   window.nextSlide = nextSlide;
