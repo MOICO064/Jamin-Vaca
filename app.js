@@ -297,194 +297,18 @@ function initCarouselSystem() {
 }
 
 /* ==========================================================================
-   4. MÚSICA: COLDPLAY - VIVA LA VIDA (SINTETIZADOR DE CUERDAS ORQUESTAL)
-   Himno icónico del Barça de Guardiola · 100% Autónomo con Web Audio API
+   4. MÚSICA OFICIAL: COLDPLAY - VIVA LA VIDA (AUDIO NATIVO POR HARDWARE)
+   Decodificación nativa de ultra bajo consumo, sin sintetizadores ni calentamiento
    ========================================================================== */
 function initVivaLaVidaMusic() {
-  let audioCtx = null;
+  const nativeAudio = document.getElementById('vivaAudio');
+  const floatingBtn = document.getElementById('floatingMusicBtn');
+  const panelBtn = document.getElementById('btnMusicToggle');
   let isPlaying = false;
-  let loopTimeout = null;
-
-  function getAudioContext() {
-    if (!audioCtx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  // Progresión inconfundible de cuerdas de Viva La Vida (Coldplay)
-  // Acordes: Db Maj -> Eb Maj -> Ab Maj -> Fm (o en tonalidad C: C -> D -> G -> Em)
-  const pitch = {
-    // Bajos
-    Db2: 69.30, Eb2: 77.78, Ab2: 103.83, F2: 87.31,
-    Db3: 138.59, Eb3: 155.56, Ab3: 207.65, F3: 174.61,
-    // Cuerdas medias
-    F4: 349.23, Ab4: 415.30, C5: 523.25, Db5: 554.37, Eb5: 622.25,
-    G4: 392.00, Bb4: 466.16
-  };
-
-  // 4 Compases característicos de la sección de cuerdas de Viva La Vida
-  const chordSequence = [
-    // 1. Db Major (Cuerdas staccato al galope)
-    { bass: pitch.Db2, mid: [pitch.Db4 || 277.18, pitch.F4, pitch.Ab4], mel: pitch.F4 },
-    { bass: pitch.Db2, mid: [pitch.Db4 || 277.18, pitch.F4, pitch.Ab4], mel: pitch.Ab4 },
-    { bass: pitch.Db2, mid: [pitch.Db4 || 277.18, pitch.F4, pitch.Ab4], mel: pitch.F4 },
-    // 2. Eb Major
-    { bass: pitch.Eb2, mid: [pitch.Eb4 || 311.13, pitch.G4, pitch.Bb4], mel: pitch.G4 },
-    { bass: pitch.Eb2, mid: [pitch.Eb4 || 311.13, pitch.G4, pitch.Bb4], mel: pitch.Bb4 },
-    // 3. Ab Major
-    { bass: pitch.Ab2, mid: [pitch.C5, pitch.Eb5, pitch.Ab4], mel: pitch.C5 },
-    { bass: pitch.Ab2, mid: [pitch.C5, pitch.Eb5, pitch.Ab4], mel: pitch.Eb5 },
-    // 4. F minor
-    { bass: pitch.F2, mid: [pitch.C5, pitch.F4, pitch.Ab4], mel: pitch.C5 },
-    { bass: pitch.F2, mid: [pitch.C5, pitch.F4, pitch.Ab4], mel: pitch.Ab4 }
-  ];
-
-  let stepIdx = 0;
-
-  function playStringStab(freq, time, dur, gainVal = 0.12) {
-    const ctx = getAudioContext();
-    const osc = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    // Filtro para emular cuerdas orquestales (violines y violonchelos)
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 2200;
-
-    // Sonido rico con ligero detuning estéreo
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(freq, time);
-
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 1.004, time);
-
-    // Envolvente de arco staccato
-    gain.gain.setValueAtTime(0.001, time);
-    gain.gain.linearRampToValueAtTime(gainVal, time + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-
-    osc.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(time);
-    osc2.start(time);
-    osc.stop(time + dur);
-    osc2.stop(time + dur);
-  }
-
-  function playBeat() {
-    if (!isPlaying) return;
-    const ctx = getAudioContext();
-    const now = ctx.currentTime;
-    const item = chordSequence[stepIdx % chordSequence.length];
-
-    // Bajo de chelo
-    playStringStab(item.bass, now, 0.45, 0.18);
-
-    // Acorde de violines rítmico
-    item.mid.forEach((f, i) => {
-      playStringStab(f, now + (i * 0.015), 0.35, 0.06);
-    });
-
-    // Melodía principal
-    if (item.mel) {
-      playStringStab(item.mel, now, 0.32, 0.09);
-    }
-
-    stepIdx++;
-    loopTimeout = setTimeout(playBeat, 320); // Tempo rápido y enérgico de Viva La Vida (~138 BPM)
-  }
-
-  function playMusic() {
-    // 1. Audio nativo oficial desde assets/musica/cood-play.mp3
-    const nativeAudio = document.getElementById('vivaAudio');
-    if (nativeAudio) {
-      nativeAudio.play().then(() => {
-        isPlaying = true;
-        updateUI(true);
-      }).catch((e) => {
-        console.warn("Intento de autoplay nativo bloqueado o esperando interacción:", e);
-        // Fallback a YouTube si estuviera disponible
-        playYouTubeFallback();
-      });
-      return;
-    }
-
-    playYouTubeFallback();
-  }
-
-  function playYouTubeFallback() {
-    const ytIframe = document.getElementById('ytMusicPlayer');
-    if (ytIframe && ytIframe.contentWindow) {
-      try {
-        ytIframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-        isPlaying = true;
-        updateUI(true);
-      } catch (e) {
-        startSynth();
-      }
-    } else {
-      startSynth();
-    }
-  }
-
-  function startSynth() {
-    getAudioContext();
-    isPlaying = true;
-    playBeat();
-    updateUI(true);
-  }
-
-  function stopMusic() {
-    isPlaying = false;
-    if (loopTimeout) clearTimeout(loopTimeout);
-
-    const nativeAudio = document.getElementById('vivaAudio');
-    if (nativeAudio) {
-      nativeAudio.pause();
-    }
-
-    // Pausar YouTube si estuviera activo
-    const ytIframe = document.getElementById('ytMusicPlayer');
-    if (ytIframe && ytIframe.contentWindow) {
-      try {
-        ytIframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-      } catch (e) {}
-    }
-
-    updateUI(false);
-  }
-
-  function toggleMusic() {
-    const nativeAudio = document.getElementById('vivaAudio');
-    if (nativeAudio) {
-      if (nativeAudio.paused) {
-        playMusic();
-      } else {
-        stopMusic();
-      }
-      return;
-    }
-
-    if (isPlaying) {
-      stopMusic();
-    } else {
-      playMusic();
-    }
-  }
 
   function updateUI(active) {
-    const floatingBtn = document.getElementById('floatingMusicBtn');
+    isPlaying = active;
     const playIcon = document.getElementById('musicPlayIcon');
-    const panelBtn = document.getElementById('btnMusicToggle');
     const lbl = document.getElementById('lblMusicAction');
 
     if (floatingBtn) floatingBtn.classList.toggle('playing', active);
@@ -497,69 +321,59 @@ function initVivaLaVidaMusic() {
     }
   }
 
-  // Sonido de apertura desactivado (sin pitidos ni sintetizador)
-  window.playHymnChime = function() {};
+  function playMusic() {
+    if (!nativeAudio) return;
+    nativeAudio.play().then(() => {
+      updateUI(true);
+    }).catch(() => {
+      updateUI(false);
+    });
+  }
 
-  const floatingBtn = document.getElementById('floatingMusicBtn');
-  const panelBtn = document.getElementById('btnMusicToggle');
-  const nativeAudio = document.getElementById('vivaAudio');
+  function stopMusic() {
+    if (!nativeAudio) return;
+    nativeAudio.pause();
+    updateUI(false);
+  }
+
+  function toggleMusic() {
+    if (!nativeAudio) return;
+    if (nativeAudio.paused) {
+      playMusic();
+    } else {
+      stopMusic();
+    }
+  }
 
   if (nativeAudio) {
-    nativeAudio.addEventListener('play', () => {
-      isPlaying = true;
-      updateUI(true);
-    });
-    nativeAudio.addEventListener('pause', () => {
-      isPlaying = false;
-      updateUI(false);
-    });
-    nativeAudio.addEventListener('ended', () => {
-      isPlaying = false;
-      updateUI(false);
-    });
+    nativeAudio.addEventListener('play', () => updateUI(true));
+    nativeAudio.addEventListener('pause', () => updateUI(false));
+    nativeAudio.addEventListener('ended', () => updateUI(false));
   }
 
   if (floatingBtn) floatingBtn.addEventListener('click', toggleMusic);
   if (panelBtn) panelBtn.addEventListener('click', toggleMusic);
 
-  // Control de visibilidad: Pausar inmediatamente si el usuario no está en la pantalla
-  let wasPlayingBeforeHidden = false;
-
+  // Control de visibilidad: Pausar inmediatamente si la pestaña o app pasa a segundo plano
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden || document.visibilityState === 'hidden') {
-      if (isPlaying) {
-        wasPlayingBeforeHidden = true;
-        stopMusic();
-      }
-    } else if (document.visibilityState === 'visible') {
-      // Solo reanudar si estaba sonando y el usuario está en la pantalla de la invitación
-      if (wasPlayingBeforeHidden && window.isCoverOpened) {
-        wasPlayingBeforeHidden = false;
-        playMusic();
-      }
+    if (document.hidden && nativeAudio && !nativeAudio.paused) {
+      stopMusic();
     }
   });
 
-  // Pausar si minimiza la app, cambia de pestaña o bloquea el teléfono
   window.addEventListener('pagehide', () => {
-    if (isPlaying) {
-      wasPlayingBeforeHidden = true;
+    if (nativeAudio && !nativeAudio.paused) {
       stopMusic();
     }
   });
 
-  window.addEventListener('blur', () => {
-    if (document.hidden && isPlaying) {
-      wasPlayingBeforeHidden = true;
-      stopMusic();
-    }
-  });
+  window.playHymnChime = function() {};
 
   window.vivaMusic = {
     play: playMusic,
     stop: stopMusic,
     toggle: toggleMusic,
-    get isPlaying() { return isPlaying; }
+    get isPlaying() { return nativeAudio ? !nativeAudio.paused : false; }
   };
 }
 
